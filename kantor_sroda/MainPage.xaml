@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="kantor_sroda.MainPage"
+             WidthRequest="600"
+             HeightRequest="400"
+             BackgroundColor="Beige">
+
+    <ScrollView>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="100"></RowDefinition>
+                <RowDefinition Height="*"></RowDefinition>
+                <RowDefinition Height="100"></RowDefinition>
+            </Grid.RowDefinitions>
+
+            <HorizontalStackLayout>
+                <Label TextColor="Black" Text="kwota do wymiany"></Label>
+                <Entry TextColor="Black" x:Name="kwotaEntry"></Entry>
+            </HorizontalStackLayout>
+
+            <VerticalStackLayout Grid.Row="1">
+                <Label TextColor="Black" Text="Wybierz walute"></Label>
+                <RadioButton TextColor="Black" Content="Euro" x:Name="euroRB" CheckedChanged="euroRB_CheckedChanged"></RadioButton>
+                <RadioButton TextColor="Black" Content="Dolar" x:Name="dolarRB" CheckedChanged="dolarRB_CheckedChanged"></RadioButton>
+                <RadioButton TextColor="Black" Content="Funt" x:Name="funtRB" CheckedChanged="funtRB_CheckedChanged"></RadioButton>
+            </VerticalStackLayout>
+
+            <Button TextColor="Black" Text="Przelicz na PLN" IsEnabled="False" Grid.Row="2" Clicked="Button_Clicked" x:Name="przeliczbtn"></Button>
+            <Label TextColor="Black" Text="Kurs:" Grid.Column="1" x:Name="kursLbl"></Label>
+            <Image WidthRequest="100" x:Name="obrazekImg" Source="waluty.jpg" Grid.Row="1" Grid.Column="1"></Image>
+            <Entry TextColor="Black" x:Name="wynikEntry" IsReadOnly="True" Grid.Row="2" Grid.Column="1"></Entry>
+        </Grid>
+    </ScrollView>
+
+</ContentPage>
